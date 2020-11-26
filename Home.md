@@ -1,7 +1,8 @@
-Welcome to the schedule-vue wiki!
 # 在线日程管理 API 文档
 
 > 2020 年 11 月 25 日 21:34，完成第一版 API 文档。
+>
+> 2020 年 11 月 26 日 17:20，修改“用户修改密码”接口，添加“管理员修改用户密码”接口。
 
 # 功能
 
@@ -63,7 +64,7 @@ API：`api/user/register`
 
 注：成功则 data 直接返回 user id。
 
-### 修改用户信息
+### 用户修改密码
 
 API：`api/user`
 
@@ -71,7 +72,29 @@ API：`api/user`
 
 参数：
 
-- account：账户（邮箱地址），字符串（唯一）
+- user_id：用户 id，数字
+- old_key：原密码，字符串
+- New_key：新密码，字符串
+
+返回数据：
+
+```json
+{
+    "code": "OK|ERROR",
+    "message": "修改密码成功|修改密码失败",
+    "data": []
+}
+```
+
+### 管理员修改用户密码
+
+API：`api/user/admin`
+
+方法：`PUT`
+
+参数：
+
+- user_id：用户 id，数字
 - key：密码，字符串
 
 返回数据：
