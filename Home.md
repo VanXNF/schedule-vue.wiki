@@ -74,7 +74,7 @@ API：`api/user`
 
 - user_id：用户 id，数字
 - old_key：原密码，字符串
-- New_key：新密码，字符串
+- new_key：新密码，字符串
 
 返回数据：
 
