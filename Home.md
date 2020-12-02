@@ -1,5 +1,7 @@
 # 在线日程管理 API 文档
 
+> 2020 年 12 月 2 日，修正清单项完成状态类型为布尔值，添加管理员相关 api。
+>
 > 2020 年 11 月 30 日 ，增加属性数量限制，移除清单标题属性，变更清单字段（todo_new_list -> todo_list）。
 >
 > 2020 年 11 月 26 日 ，修改“用户修改密码”接口，添加“管理员修改用户密码”接口。
@@ -97,27 +99,6 @@ API：`api/user`
 {
     "code": "OK|ERROR",
     "message": "修改密码成功|修改密码失败",
-    "data": []
-}
-```
-
-### 管理员修改用户密码
-
-API：`api/user/admin`
-
-方法：`PUT`
-
-参数：
-
-- user_id：用户 id，数字
-- key：密码，字符串
-
-返回数据：
-
-```json
-{
-    "code": "OK|ERROR",
-    "message": "修改用户信息成功|修改用户信息失败",
     "data": []
 }
 ```
@@ -496,14 +477,14 @@ API：`api/todo`
             {
                 "todo_item_id": 1, 
                 "todo_item_name": "name", 
-                "todo_item_status": "done", 
+                "todo_item_status": true, 
                 "todo_item_init_time": "2020/11/25 18:02:00", 
                 "todo_item_modify_time": "2020/11/25 18:02:00"
             }, 
             {
                 "todo_item_id": 1, 
                 "todo_item_name": "name", 
-                "todo_item_status": "done", 
+                "todo_item_status": true, 
                 "todo_item_init_time": "2020/11/25 18:02:00", 
                 "todo_item_modify_time": "2020/11/25 18:02:00"
             }
@@ -778,3 +759,103 @@ API：`api/search/`
 ```
 
 注：默认不搜索回收站中信息。
+
+## 管理员
+
+### 获取用户
+
+API：`api/admin/user/`
+
+方法：`GET`
+
+参数：
+
+- key：搜索属性，字符串
+  - "id"，即搜索 id
+  - "email"，即搜索邮箱
+- value：搜索内容，字符串
+
+返回数据：
+
+```json
+{
+    "code":"OK|ERROR",
+    "message":"获取用户信息成功|获取用户信息失败",
+    "data":{
+        "user_id":1,
+        "account":"title",
+        "key":"password",
+        "scaedule_num":10,
+        "note_num":10
+    }
+}
+```
+
+备注：此方法用于管理员搜索某一特定用户。
+
+### 获取用户列表
+
+API：`api/admin/user/list`
+
+方法：`GET`
+
+参数：
+
+- start_num：开始数，数字
+- end_num：结束数，数字
+
+备注：将用户以 id 从小到大进行排列，开始数与结束数来界定需要获取的用户区间，如开始数和结束数设为1和10，则获取 id 从小到大的前十个用户信息。
+
+返回数据：
+
+```json
+{
+    "code":"OK|ERROR",
+    "message":"获取用户列表成功|获取用户列表失败",
+    "data":{
+        "start_num":1,
+        "end_num":10,
+        "user_list":[
+            {
+                "user_id":1,
+                "account":"title",
+                "key":"password",
+                "scaedule_num":10,
+                "note_num":10
+            },
+            {
+                "user_id":2,
+                "account":"title2",
+                "key":"password2",
+                "scaedule_num":10,
+                "note_num":10
+            }
+        ]
+    }
+}
+```
+
+### 修改用户信息
+
+API：`api/admin/user`
+
+方法：`PUT`
+
+参数：
+
+- user_id：用户 id，数字
+- key：密码，字符串（允许为空，空则不修改）
+- schedule_num：日程上限，数字（允许为空，空则不修改）
+- note_num：记事上限，数字（允许为空，空则不修改）
+
+返回数据：
+
+```json
+{
+    "code": "OK|ERROR",
+    "message": "修改用户信息成功|修改用户信息失败",
+    "data": []
+}
+```
+
+注：可通过此 api 更新密码，调整日程和记事上限，本 api 提交的**字段为空**则表示保留原样。
