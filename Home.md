@@ -1,5 +1,7 @@
 # 在线日程管理 API 文档
 
+> 2020 年 12 月 3 日，修正管理员 api 拼写错误，变更修改用户信息提交值。
+>
 > 2020 年 12 月 2 日，修正清单项完成状态类型为布尔值，添加管理员相关 api。
 >
 > 2020 年 11 月 30 日 ，增加属性数量限制，移除清单标题属性，变更清单字段（todo_new_list -> todo_list）。
@@ -770,10 +772,7 @@ API：`api/admin/user/`
 
 参数：
 
-- key：搜索属性，字符串
-  - "id"，即搜索 id
-  - "email"，即搜索邮箱
-- value：搜索内容，字符串
+- user_name，即搜索邮箱，字符串
 
 返回数据：
 
@@ -785,7 +784,7 @@ API：`api/admin/user/`
         "user_id":1,
         "account":"title",
         "key":"password",
-        "scaedule_num":10,
+        "schedule_num":10,
         "note_num":10
     }
 }
@@ -820,14 +819,14 @@ API：`api/admin/user/list`
                 "user_id":1,
                 "account":"title",
                 "key":"password",
-                "scaedule_num":10,
+                "schedule_num":10,
                 "note_num":10
             },
             {
                 "user_id":2,
                 "account":"title2",
                 "key":"password2",
-                "scaedule_num":10,
+                "schedule_num":10,
                 "note_num":10
             }
         ]
@@ -844,9 +843,9 @@ API：`api/admin/user`
 参数：
 
 - user_id：用户 id，数字
-- key：密码，字符串（允许为空，空则不修改）
-- schedule_num：日程上限，数字（允许为空，空则不修改）
-- note_num：记事上限，数字（允许为空，空则不修改）
+- key：密码，字符串（允许为空，`""`则不修改）
+- schedule_num：日程上限，数字（`-1`则不修改）
+- note_num：记事上限，数字（`-1`则不修改）
 
 返回数据：
 
@@ -858,4 +857,4 @@ API：`api/admin/user`
 }
 ```
 
-注：可通过此 api 更新密码，调整日程和记事上限，本 api 提交的**字段为空**则表示保留原样。
+注：可通过此 api 更新密码，调整日程和记事上限。
