@@ -1,5 +1,7 @@
 # 在线日程管理 API 文档
 
+> 2020 年 12 月 5 日，移除清单表 id，清单项直接通过记事 id 连接到记事，单独清单方法废弃，所有清单相关操作通过记事 API 进行。
+>
 > 2020 年 12 月 3 日，修正管理员 api 拼写错误，变更修改用户信息提交值。
 >
 > 2020 年 12 月 2 日，修正清单项完成状态类型为布尔值，添加管理员相关 api。
@@ -283,10 +285,13 @@ API：`api/note`
 
 - user_id：用户 id，数字
 - note_title：记事标题，字符串
-- todo_id：清单 id，数字
 - remarks：备注字段，字符串
 - pin_flag：固定标记，布尔值（true/false）
 - tag_id：标签 id，数字
+- todo_list：所有清单项内容，字符串
+  - 以 `#` 对清单项进行分割，如 `购买牛奶,1#购买蔬菜,0` 为两个清单项
+  - `,1`表示该清单项已完成
+  - `,0`表示该清单项未完成
 
 返回数据：
 
@@ -320,12 +325,27 @@ API：`api/note`
     "data": {
         "note_id": 1, 
         "note_title": "title", 
-        "todo_id": 1, 
         "remarks": "remarks", 
       	"tag_id": 1,
         "pin_flag": false, 
         "delete_flag": false, 
-        "modify_time": "2020/11/25 18:02:00"
+        "modify_time": "2020/11/25 18:02:00",
+        "todo_list": [
+            {
+                "todo_item_id": 1, 
+                "todo_item_name": "name", 
+                "todo_item_status": true, 
+                "todo_item_init_time": "2020/11/25 18:02:00", 
+                "todo_item_modify_time": "2020/11/25 18:02:00"
+            }, 
+            {
+                "todo_item_id": 1, 
+                "todo_item_name": "name", 
+                "todo_item_status": true, 
+                "todo_item_init_time": "2020/11/25 18:02:00", 
+                "todo_item_modify_time": "2020/11/25 18:02:00"
+            }
+        ]
     }
 }
 ```
@@ -350,30 +370,58 @@ API：`api/note/list`
 
 ```json
 {
-    "code": "OK|ERROR",
-    "message": "获取记事列表成功|获取记事列表失败", 
-    "data": [
+	"code": "OK|ERROR",
+	"message": "获取记事列表成功|获取记事列表失败",
+	"data": [
         {
-            "note_id": 1, 
-            "note_title": "title", 
-            "todo_id": 1, 
-            "remarks": "remarks", 
-            "tag_id": 1, 
-            "pin_flag": false, 
-            "delete_flag": false, 
-            "modify_time": "2020/11/25 18:02:00"
-        }, 
-        {
-            "note_id": 2, 
-            "note_title": "title", 
-            "todo_id": 2, 
-            "remarks": "remarks", 
-            "tag_id": 2, 
-            "pin_flag": false, 
-            "delete_flag": false, 
-            "modify_time": "2020/11/25 18:02:00"
-        }
-    ]
+			"note_id": 1,
+			"note_title": "title",
+			"remarks": "remarks",
+			"tag_id": 1,
+			"pin_flag": false,
+			"delete_flag": false,
+			"modify_time": "2020/11/25 18:02:00",
+			"todo_list": [{
+					"todo_item_id": 1,
+					"todo_item_name": "name",
+					"todo_item_status": true,
+					"todo_item_init_time": "2020/11/25 18:02:00",
+					"todo_item_modify_time": "2020/11/25 18:02:00"
+				},
+				{
+					"todo_item_id": 1,
+					"todo_item_name": "name",
+					"todo_item_status": true,
+					"todo_item_init_time": "2020/11/25 18:02:00",
+					"todo_item_modify_time": "2020/11/25 18:02:00"
+				}
+			]
+		},
+		{
+			"note_id": 1,
+			"note_title": "title",
+			"remarks": "remarks",
+			"tag_id": 1,
+			"pin_flag": false,
+			"delete_flag": false,
+			"modify_time": "2020/11/25 18:02:00",
+			"todo_list": [{
+					"todo_item_id": 1,
+					"todo_item_name": "name",
+					"todo_item_status": true,
+					"todo_item_init_time": "2020/11/25 18:02:00",
+					"todo_item_modify_time": "2020/11/25 18:02:00"
+				},
+				{
+					"todo_item_id": 1,
+					"todo_item_name": "name",
+					"todo_item_status": true,
+					"todo_item_init_time": "2020/11/25 18:02:00",
+					"todo_item_modify_time": "2020/11/25 18:02:00"
+				}
+			]
+		}
+	]
 }
 ```
 
@@ -388,11 +436,14 @@ API：`api/note`
 - user_id：用户 id，数字
 - note_id：记事 id，数字
 - note_title：记事标题，字符串
-- todo_id：清单 id，数字
 - remarks：备注字段，字符串
 - tag_id：标签 id，数字
 - pin_flag：固定标记，布尔值（true/false）
 - delete_flag：回收标记，布尔值（true/false）
+- todo_list：所有清单项内容，字符串
+  - 以 `#` 对清单项进行分割，如 `购买牛奶,1#购买蔬菜,0` 为两个清单项
+  - `,1`表示该清单项已完成
+  - `,0`表示该清单项未完成
 
 返回数据：
 
@@ -432,7 +483,7 @@ API：`api/note`
 
 ### 新建清单
 
-API：`api/todo`
+~~API：`api/todo`~~
 
 方法：`POST`
 
@@ -440,8 +491,12 @@ API：`api/todo`
 
 - user_id：用户 id，数字
 - note_id：记事 id，数字
-- todo_list：清单内容，字符串
-  - 以 `#` 对清单项进行分割，如 `购买牛奶#购买蔬菜` 为两个清单项
+- todo_list：所有清单项内容，字符串
+  - 以 `#` 对清单项进行分割，如 `购买牛奶,1#购买蔬菜,0` 为两个清单项
+  - `,1`表示该清单项已完成
+  - `,0`表示该清单项未完成
+
+返回数据：
 
 返回数据：
 
@@ -453,18 +508,18 @@ API：`api/todo`
 }
 ```
 
-注：成功则 data 直接返回 todo_id。
+注：成功则 data 直接返回 todo_id。~~
 
 ### 获取清单
 
-API：`api/todo`
+~~API：`api/todo`~~
 
 方法：`GET`
 
 参数：
 
 - user_id：用户 id，数字
-- todo_id：清单 id，数字
+- note_id：记事 id，数字
 
 返回数据：
 
@@ -473,7 +528,7 @@ API：`api/todo`
     "code": "OK|ERROR", 
     "message": "获取清单成功|获取清单失败", 
     "data": {
-        "todo_id": 1,  
+        "note_id": 1,  
         "init_time": "2020/11/25 18:02:00",  
         "todo_list": [
             {
@@ -497,7 +552,7 @@ API：`api/todo`
 
 ### 修改清单
 
-API：`api/todo`
+~~API：`api/todo~`~~
 
 方法：`PUT`
 
@@ -505,9 +560,10 @@ API：`api/todo`
 
 - user_id：用户 id，数字
 - note_id：记事 id，数字
-- todo_id：清单 id，数字
 - todo_list：所有清单项内容，字符串
-  - 以 `#` 对清单项进行分割，如 `购买牛奶#购买蔬菜` 为两个清单项
+  - 以 `#` 对清单项进行分割，如 `购买牛奶,1#购买蔬菜,0` 为两个清单项
+  - `,1`表示该清单项已完成
+  - `,0`表示该清单项未完成
 
 返回数据：
 
@@ -523,7 +579,7 @@ API：`api/todo`
 
 ### 删除清单
 
-API：`api/todo`
+~~API：`api/todo~`~~
 
 方法：`DELETE`
 
@@ -531,7 +587,6 @@ API：`api/todo`
 
 - user_id：用户 id，数字
 - note_id：记事 id，数字
-- todo_id：清单 id，数字
 
 返回数据：
 
@@ -545,14 +600,14 @@ API：`api/todo`
 
 ### 修改清单项
 
-API：`api/todo/item`
+~~API：`api/todo/item~~`
 
 方法：`PUT`
 
 参数：
 
 - user_id：用户 id，数字
-- todo_id：清单 id，数字
+- note_id：清单 id，数字
 - todo_item_id：清单项 id，数字
 - todo_item_name：清单项名称，字符串
 - todo_item_status：清单项完成状态，布尔值（true/false）
@@ -569,7 +624,7 @@ API：`api/todo/item`
 
 ### 删除清单项
 
-API：`api/todo/item`
+~~API：`api/todo/item~`~~
 
 方法：`DELETE`
 
@@ -577,7 +632,6 @@ API：`api/todo/item`
 
 - user_id：用户 id，数字
 - note_id：记事 id，数字
-- todo_id：清单 id，数字
 - todo_item_id：清单项 id，数字
 
 返回数据：
